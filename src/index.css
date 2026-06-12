@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #050505;
+
+  background-image:
+    linear-gradient(rgba(255, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.05) 1px, transparent 1px);
+
+  background-size: 40px 40px;
+}
+
+.font-cyber {
+  font-family: "Orbitron", sans-serif;
+}
+
+.font-terminal {
+  font-family: "Share Tech Mono", monospace;
+}
+
+.cyber-title {
+  position: relative;
+}
+
+.cyber-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 4px,
+    rgba(255,255,255,0.15) 5px,
+    transparent 6px
+  );
+
+  pointer-events: none;
+}
