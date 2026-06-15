@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Header() {
   return (
     <header className="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-[##050505]/80 border-b border-slate-800">
@@ -27,6 +29,13 @@ function Header() {
           >
             Features
           </a>
+
+          <Link
+            to="/keymap"
+            className="font-terminal hover:text-red-500 transition"
+          >
+            Keymap
+          </Link>
 
           <a
             href="#team"

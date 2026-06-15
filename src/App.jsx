@@ -4,10 +4,14 @@ import Overview from "./components/Overview";
 import Features from "./components/Features";
 import Team from "./components/Team";
 import Footer from "./components/Footer";
+import InteractiveGrid from "./components/InteractiveGrid";
+import CyberBackground from "./components/CyberBackground";
 
 function App() {
   return (
     <div className="bg-[##050505]">
+
+      <CyberBackground />
 
       <Header />
 
@@ -20,6 +24,8 @@ function App() {
       <Team />
 
       <Footer />
+
+      <div className="scanlines" />
 
     </div>
   );

@@ -7,10 +7,6 @@ html {
 body {
   background-color: #050505;
 
-  background-image:
-    linear-gradient(rgba(255, 0, 0, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 0, 0, 0.05) 1px, transparent 1px);
-
   background-size: 40px 40px;
 }
 
@@ -40,4 +36,169 @@ body {
   );
 
   pointer-events: none;
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.08;
+}
+
+.scanlines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(255,255,255,0.15) 4px,
+    transparent 5px
+  );
+}
+
+.radar-sweep {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 330deg,
+    rgba(255, 0, 0, 0.18) 360deg
+  );
+
+  animation: radarRotate 12s linear infinite;
+}
+
+@keyframes radarRotate {
+  from {
+    transform:
+      translate(-50%, -50%)
+      rotate(0deg);
+  }
+
+  to {
+    transform:
+      translate(-50%, -50%)
+      rotate(360deg);
+  }
+}
+
+.crt {
+  animation: crtFlicker 6s infinite;
+}
+
+@keyframes crtFlicker {
+  0% { opacity: 1; }
+  2% { opacity: .96; }
+  4% { opacity: 1; }
+  50% { opacity: .98; }
+  100% { opacity: 1; }
+}
+
+.aurora {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  filter: blur(150px);
+  opacity: 0.18;
+}
+
+.aurora::before {
+  background: #ff0000;
+  top: -200px;
+  left: -200px;
+  animation: moveOne 18s ease-in-out infinite alternate;
+}
+
+.aurora::after {
+  background: #aa0000;
+  bottom: -200px;
+  right: -200px;
+  animation: moveTwo 22s ease-in-out infinite alternate;
+}
+
+@keyframes moveOne {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(300px, 150px);
+  }
+}
+
+@keyframes moveTwo {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-300px, -150px);
+  }
+}
+
+canvas {
+  filter:
+    drop-shadow(0 0 20px rgba(255,0,0,0.2))
+    drop-shadow(0 0 40px rgba(255,0,0,0.1));
+}
+
+/* SCANLINES */
+
+.scanlines {
+  overflow: hidden;
+}
+
+.scanlines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 0, 0, 0.03) 0px,
+    rgba(255, 0, 0, 0.03) 1px,
+    transparent 2px,
+    transparent 5px
+  );
+
+  animation: scanMove 8s linear infinite;
+}
+
+@keyframes scanMove {
+  from {
+    transform: translateY(-200px);
+  }
+
+  to {
+    transform: translateY(200px);
+  }
+}
+
+@keyframes waveFloat {
+  0% {
+    transform: translateX(-20px);
+  }
+
+  50% {
+    transform: translateX(20px);
+  }
+
+  100% {
+    transform: translateX(-20px);
+  }
+}
+
+.dual-wave-row {
+  animation: waveFloat 6s ease-in-out infinite;
 }

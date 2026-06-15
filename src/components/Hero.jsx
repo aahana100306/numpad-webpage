@@ -38,6 +38,7 @@ function Hero() {
             className="
               font-cyber
               uppercase
+              crt
               text-white
               leading-[0.9]
               tracking-tight
@@ -85,7 +86,8 @@ function Hero() {
                 border-red-500
                 transition-all
                 duration-300
-                hover:shadow-[0_0_30px_rgba(255,0,0,0.5)]
+                hover:shadow-[0_0_80px_rgba(255,0,0,0.35)]
+                hover:scale-[1.02] transition duration-500
               "
             >
               Explore Features
