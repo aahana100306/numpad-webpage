@@ -1,0 +1,267 @@
+/* =======================================================
+   DUAL WAVE EXPERIENCE
+   Inspired by Codrops DualWave
+======================================================= */
+
+.dualwave-page {
+  background: #000;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* --------------------------------------------------- */
+/* Section */
+/* --------------------------------------------------- */
+
+.feature-section {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------- */
+/* Center Content */
+/* --------------------------------------------------- */
+
+.feature-center {
+  position: relative;
+  z-index: 20;
+  text-align: center;
+  max-width: 900px;
+  padding: 0 2rem;
+}
+
+.feature-label {
+  color: #ff0033;
+  text-transform: uppercase;
+  letter-spacing: 0.5em;
+  font-size: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.feature-title {
+  font-size: clamp(4rem, 9vw, 9rem);
+  line-height: 0.9;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+}
+
+.feature-description {
+  margin-top: 2rem;
+  color: #9ca3af;
+  font-size: 1.25rem;
+  line-height: 1.8;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --------------------------------------------------- */
+/* Floating Words */
+/* --------------------------------------------------- */
+
+.spiral-word {
+  position: absolute;
+  color: rgba(255,255,255,0.035);
+  font-size: clamp(2rem, 4vw, 5rem);
+  font-family: monospace;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+
+  transition:
+    color 0.4s ease,
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.spiral-word.active {
+  color: rgba(255,255,255,0.2);
+  text-shadow:
+    0 0 8px rgba(255,255,255,0.15),
+    0 0 20px rgba(255,0,0,0.12);
+  opacity: 1;
+}
+
+.spiral-word.inactive {
+  opacity: 0.025;
+}
+
+/* --------------------------------------------------- */
+/* Glow */
+/* --------------------------------------------------- */
+
+.feature-glow {
+  position: absolute;
+  width: 900px;
+  height: 900px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255,0,40,0.18),
+      transparent 70%
+    );
+
+  filter: blur(120px);
+
+  pointer-events: none;
+
+  z-index: 0;
+}
+
+/* --------------------------------------------------- */
+/* Grid Background */
+/* --------------------------------------------------- */
+
+.dualwave-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(255,0,0,0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,0,0,0.06) 1px,
+      transparent 1px
+    );
+
+  background-size: 80px 80px;
+}
+
+/* --------------------------------------------------- */
+/* Vignette */
+/* --------------------------------------------------- */
+
+.dualwave-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle,
+      transparent 40%,
+      rgba(0,0,0,0.85)
+    );
+
+  z-index: 1;
+}
+
+/* --------------------------------------------------- */
+/* Scroll Progress */
+/* --------------------------------------------------- */
+
+.scroll-progress {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff0033,
+      #ff4444
+    );
+
+  transform-origin: left center;
+
+  z-index: 100;
+}
+
+/* --------------------------------------------------- */
+/* Reveal Animation */
+/* --------------------------------------------------- */
+
+.feature-title,
+.feature-description,
+.feature-label {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* --------------------------------------------------- */
+/* Huge Background Words */
+/* --------------------------------------------------- */
+
+.bg-word {
+  position: absolute;
+
+  font-size: clamp(12rem, 28vw, 35rem);
+
+  font-weight: 700;
+
+  color: rgba(255,255,255,0.03);
+
+  line-height: 1;
+
+  pointer-events: none;
+
+  user-select: none;
+}
+
+.bg-word.left {
+  left: 5%;
+}
+
+.bg-word.right {
+  right: 5%;
+}
+
+/* --------------------------------------------------- */
+/* Scroll Hint */
+/* --------------------------------------------------- */
+
+.scroll-hint {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  color: rgba(255,255,255,0.4);
+
+  font-size: 0.75rem;
+
+  letter-spacing: 0.4em;
+
+  text-transform: uppercase;
+
+  z-index: 100;
+}
+
+/* --------------------------------------------------- */
+/* Responsive */
+/* --------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+  .feature-title {
+    font-size: 3rem;
+  }
+
+  .feature-description {
+    font-size: 1rem;
+  }
+
+  .spiral-word {
+    font-size: 1.8rem;
+  }
+
+  .bg-word {
+    display: none;
+  }
+}
